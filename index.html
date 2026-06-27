@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Target 10 - The Ultimate Arithmetic Challenge</title>
+  <!-- Google Fonts: Outfit and Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="dark-theme">
+  <!-- Dynamic Background Gradients -->
+  <div class="bg-glow bg-glow-1"></div>
+  <div class="bg-glow bg-glow-2"></div>
+
+  <div class="app-container">
+    <!-- Sidebar: Levels & Settings -->
+    <aside class="sidebar glass-panel">
+      <div class="sidebar-header">
+        <div class="logo">
+          <span class="logo-accent">Target</span>10
+        </div>
+        <button id="theme-toggle" class="icon-btn" aria-label="Toggle Theme" title="Toggle Light/Dark Theme">
+          <svg class="theme-icon-dark" viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+          <svg class="theme-icon-light" viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+        </button>
+      </div>
+
+      <div class="sidebar-section">
+        <h3>Game Levels</h3>
+        <ul class="level-list" id="level-list">
+          <!-- Populated by JavaScript -->
+        </ul>
+      </div>
+
+      <div class="sidebar-section custom-ops">
+        <h3>Allowed Operators</h3>
+        <div class="op-toggles" id="op-toggles">
+          <label class="toggle-control" title="Toggle Addition">
+            <input type="checkbox" id="toggle-add" checked>
+            <span class="toggle-label">+ (Add)</span>
+          </label>
+          <label class="toggle-control" title="Toggle Subtraction">
+            <input type="checkbox" id="toggle-sub" checked>
+            <span class="toggle-label">- (Subtract)</span>
+          </label>
+          <label class="toggle-control" title="Toggle Multiplication">
+            <input type="checkbox" id="toggle-mul" checked>
+            <span class="toggle-label">× (Multiply)</span>
+          </label>
+          <label class="toggle-control" title="Toggle Division">
+            <input type="checkbox" id="toggle-div" checked>
+            <span class="toggle-label">÷ (Divide)</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="sidebar-footer">
+        <button id="btn-help" class="secondary-btn flex-center">
+          <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+          How to Play
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+      <header class="main-header">
+        <div class="header-info">
+          <h1 id="current-level-title">Level 3: Standard Arithmetic</h1>
+          <p id="current-level-desc">Get exactly 10 using addition, subtraction, multiplication, and division.</p>
+        </div>
+        <div class="header-actions">
+          <button id="btn-minimal" class="icon-btn" aria-label="Toggle Minimal View" title="Toggle Minimal View">
+            <svg class="minimal-icon-full" viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14h6v6M20 10h-6V4M14 10l7-7M10 14l-7 7"/></svg>
+            <svg class="minimal-icon-zen" viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3v5H3M16 3v5h5M16 21v-5h5M8 21v-5H3M12 2v20M2 12h20"/></svg>
+          </button>
+          <button id="theme-toggle-main" class="icon-btn" aria-label="Toggle Theme" title="Toggle Light/Dark Theme">
+            <svg class="theme-icon-dark" viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+            <svg class="theme-icon-light" viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+          </button>
+        </div>
+        <div class="stats-panel glass-panel">
+          <div class="stat-item">
+            <span class="stat-label">Puzzles Solved</span>
+            <span class="stat-val" id="stat-solved-count">0</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Game Sandbox -->
+      <section class="game-sandbox">
+        <!-- Target Badge -->
+        <div class="target-container">
+          <div class="target-card pulse">
+            <span class="target-label">Target</span>
+            <input type="number" id="target-val-input" value="10" min="1" max="999" title="Click to change target number" aria-label="Target number">
+          </div>
+        </div>
+
+        <!-- Workspace Track (The Equation Sandbox) -->
+        <div class="workspace-container">
+          <div class="workspace-header">
+            <h2 class="section-title">Equation Workspace</h2>
+            <div class="workspace-tip">Drag tokens to reorder • Click to remove</div>
+          </div>
+          <div class="workspace-track glass-panel" id="workspace-track" data-placeholder="Click digits and operators below to build your expression">
+            <!-- Dynamic tokens will appear here -->
+          </div>
+          <!-- Expression Evaluation Bar -->
+          <div class="evaluation-bar" id="evaluation-bar">
+            <span class="eval-expr" id="eval-expr">...</span>
+            <span class="eval-equals">=</span>
+            <span class="eval-result" id="eval-result">?</span>
+          </div>
+        </div>
+
+        <!-- Inputs Panel (Operators & Brackets) -->
+        <div class="inputs-panel glass-panel">
+          <div class="input-group">
+            <span class="group-label">Operators</span>
+            <div class="btn-grid" id="operators-grid">
+              <button class="op-btn" data-op="+">+</button>
+              <button class="op-btn" data-op="-">-</button>
+              <button class="op-btn" data-op="*">×</button>
+              <button class="op-btn" data-op="/">÷</button>
+            </div>
+          </div>
+          <div class="input-group">
+            <span class="group-label">Brackets</span>
+            <div class="btn-grid">
+              <button class="bracket-btn" data-bracket="(">(</button>
+              <button class="bracket-btn" data-bracket=")">)</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Action Controls -->
+        <div class="controls-panel">
+          <button id="btn-clear" class="control-btn warning-btn flex-center">
+            <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path><line x1="10" y1="11" x2="10" y2="17"></line><line x1="14" y1="11" x2="14" y2="17"></line></svg>
+            Clear
+          </button>
+          <button id="btn-new" class="control-btn primary-btn flex-center">
+            <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"></path></svg>
+            New Puzzle
+          </button>
+        </div>
+      </section>
+
+      <!-- Solutions Dashboard -->
+      <section class="solutions-section glass-panel">
+        <div class="solutions-header">
+          <h2>Solutions Found</h2>
+          <span class="solutions-count" id="solutions-count">0 / 0</span>
+        </div>
+        <div class="solutions-progress-bar">
+          <div class="solutions-progress-fill" id="solutions-progress-fill" style="width: 0%"></div>
+        </div>
+        
+        <div class="solutions-grid" id="solutions-grid">
+          <!-- Populated by JavaScript -->
+        </div>
+
+        <div class="solutions-actions">
+          <button id="btn-hint" class="hint-btn flex-center" disabled>
+            <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none"><path d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 1 1 7.072 0l-.548.547A3.374 3.374 0 0 0 14 18.469V19a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path></svg>
+            Reveal A Hint
+          </button>
+          <button id="btn-show-all" class="secondary-btn flex-center">
+            <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+            Show All Solutions
+          </button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Help / Instructions Modal -->
+  <div class="modal-overlay" id="help-modal">
+    <div class="modal glass-panel">
+      <div class="modal-header">
+        <h2>How To Play Target 10</h2>
+        <button class="close-modal-btn" data-close="help-modal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p>Your goal is to form an equation that evaluates to exactly <strong id="modal-target-val">10</strong> using the four digits provided.</p>
+        
+        <h3>Rules:</h3>
+        <ul>
+          <li>You must use <strong>all four digits</strong> exactly once.</li>
+          <li>You can use the permitted operations: <strong>+</strong>, <strong>-</strong>, <strong>×</strong>, and <strong>÷</strong>.</li>
+          <li>You can use parentheses <strong>( )</strong> to group calculations and override standard operator precedence.</li>
+          <li>No combining digits to form larger numbers (e.g., placing <code>1</code> and <code>2</code> side by side to make <code>12</code> is not allowed).</li>
+        </ul>
+
+        <h3>Gameplay:</h3>
+        <ol>
+          <li>The four digits start inside the workspace box. Drag them around to reorder them!</li>
+          <li>Drag or click operators (+, -, ×, ÷) and brackets ( , ) to place them between the digits.</li>
+          <li>Click any operator or bracket in the workspace to remove it. Digits cannot be deleted.</li>
+          <li>The game checks your equation in real-time. If it evaluates to 10 and uses all 4 numbers, you've found a solution!</li>
+          <li>Try to find up to 5 unique algebraic solutions for each puzzle to complete the challenge.</li>
+        </ol>
+
+        <h3>Levels:</h3>
+        <p>Progression levels limit the mathematical operations you can use. Select levels on the sidebar to challenge yourself with tighter constraints!</p>
+      </div>
+      <div class="modal-footer">
+        <button class="primary-btn" data-close="help-modal">Let's Play</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- All Solutions Reveal Modal -->
+  <div class="modal-overlay" id="solutions-modal">
+    <div class="modal glass-panel">
+      <div class="modal-header">
+        <h2>All Possible Solutions</h2>
+        <button class="close-modal-btn" data-close="solutions-modal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p class="modal-desc">Here are all the mathematically unique equations that make <strong id="sol-modal-target">10</strong> for the digits <strong id="sol-modal-digits"></strong> under the current level's rules:</p>
+        <ul class="all-solutions-list" id="all-solutions-list">
+          <!-- Solutions listed here -->
+        </ul>
+      </div>
+      <div class="modal-footer">
+        <button class="primary-btn" data-close="solutions-modal">Back to Game</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Win Celebration Overlay -->
+  <div class="celebration-overlay" id="celebration-overlay">
+    <div class="celebration-card glass-panel">
+      <div class="trophy-icon">🏆</div>
+      <h2>Puzzle Fully Solved!</h2>
+      <p>Awesome job! You found all possible solutions for this puzzle.</p>
+      <div class="celebration-stats">
+        <div>
+          <span class="label">Digits:</span>
+          <span class="val" id="win-digits">3, 4, 7, 8</span>
+        </div>
+        <div>
+          <span class="label">Solutions Found:</span>
+          <span class="val" id="win-count">5 / 5</span>
+        </div>
+      </div>
+      <button class="primary-btn" id="btn-next-puzzle">Next Puzzle</button>
+    </div>
+  </div>
+
+  <!-- Core JavaScript -->
+  <script src="app.js"></script>
+</body>
+</html>
